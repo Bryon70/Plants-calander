@@ -1,0 +1,223 @@
+{% extends 'poultry/base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Modern Dashboard Styling -->
+<style>
+    body {
+        background-color: #f7f9fc;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .container {
+        margin-top:0%;
+    }
+
+    h2 {
+        color: #4a4a4a;
+        font-weight: 600;
+        margin-bottom: 30px;
+        font-size: 2.5rem;
+    }
+
+    .card {
+        background: linear-gradient(135deg, #ffffff 0%, #f3f7fd 100%);
+        border: none;
+        border-radius: 12px;
+        box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0px 15px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .card-body {
+        padding: 20px;
+        text-align: center;
+    }
+
+    .card-body h3 {
+        color: #333;
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+    }
+
+    .card-body p {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #4CAF50;
+    }
+
+    /* Icons inside the cards */
+    .card-icon {
+        font-size: 3rem;
+        margin-bottom: 15px;
+        color: #4CAF50;
+    }
+
+    /* Styling the chart */
+    canvas {
+        margin-top: 30px;
+    }
+
+    /* Responsive adjustments */
+    @media screen and (max-width: 768px) {
+        h2 {
+            font-size: 2rem;
+        }
+        .card-body p {
+            font-size: 2rem;
+        }
+    }
+</style>
+
+<div class="container">
+    <h2 class="text-center">Poultry Dashboard</h2>
+
+    <!-- Poultry Stats Cards -->
+    <div class="row justify-content-center">
+        <!-- Total Poultry -->
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <div class="card-body">
+                    <div class="card-icon">
+                        <i class="fas fa-dove"></i> <!-- Using a poultry-related icon -->
+                    </div>
+                    <h3>Total Breeds</h3>
+                    <p>{{ total_poultry }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- White Eggs -->
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <div class="card-body">
+                    <div class="card-icon">
+                        <i class="fas fa-egg"></i> <!-- Egg icon -->
+                    </div>
+                    <h3>Total Birds</h3>
+                    <p>{{ total_quantity }}</p>
+                </div>
+            </div>
+        </div>
+
+        
+         <!-- Feed -->
+         <div class="col-md-4 mb-4">
+            <div class="card">
+                <div class="card-body">
+                    <div class="card-icon">
+                        <i class="fas fa-egg"></i> <!-- Egg icon -->
+                    </div>
+                    <h3>Total Feed </h3>
+                    <p>{{ total_feed }}</p>
+                </div>
+            </div>
+        </div>
+
+         <!-- White Eggs -->
+         <div class="col-md-4 mb-4">
+            <div class="card">
+                <div class="card-body">
+                    <div class="card-icon">
+                        <i class="fas fa-egg"></i> <!-- Egg icon -->
+                    </div>
+                    <h3>Total White eggs</h3>
+                    <p>{{ total_white_eggs }}</p>
+                </div>
+            </div>
+        </div>
+
+         <!-- Cracked Eggs -->
+         <div class="col-md-4 mb-4">
+            <div class="card">
+                <div class="card-body">
+                    <div class="card-icon">
+                        <i class="fas fa-egg"></i> <!-- Egg icon -->
+                    </div>
+                    <h3>Total Brown eggs</h3>
+                    <p>{{ total_brown_eggs }}</p>
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- Total Flocks -->
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <div class="card-body">
+                    <div class="card-icon">
+                        <i class="fas fa-feather-alt"></i> <!-- Feather icon for flocks -->
+                    </div>
+                    <h3>Total Cracked eggs</h3>
+                    <p>{{ total_cracked_eggs }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Poultry by Breed Chart -->
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card">
+                <div class="card-body">
+                    <h3>Poultry by Breed</h3>
+                    <canvas id="poultryChart" width="400" height="200"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Include Chart.js and initialize the chart -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    var ctx = document.getElementById('poultryChart').getContext('2d');
+    var myChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: {{ breed_labels|safe }},  // Labels for each breed
+            datasets: [{
+                label: 'Poultry by Breed',
+                data: {{ breed_counts|safe }},  // Poultry count for each breed
+                backgroundColor: [
+                    'rgba(75, 192, 192, 0.2)',
+                    'rgba(54, 162, 235, 0.2)',
+                    'rgba(255, 206, 86, 0.2)',
+                    'rgba(153, 102, 255, 0.2)',
+                    'rgba(255, 159, 64, 0.2)'
+                ],
+                borderColor: [
+                    'rgba(75, 192, 192, 1)',
+                    'rgba(54, 162, 235, 1)',
+                    'rgba(255, 206, 86, 1)',
+                    'rgba(153, 102, 255, 1)',
+                    'rgba(255, 159, 64, 1)'
+                ],
+                borderWidth: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            },
+            plugins: {
+                legend: {
+                    labels: {
+                        font: {
+                            size: 16
+                        }
+                    }
+                }
+            }
+        }
+    });
+</script>
+{% endblock %}

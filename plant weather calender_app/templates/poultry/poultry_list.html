@@ -1,0 +1,131 @@
+{% extends 'poultry/base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+  /* Button styles */
+  .btn {
+      background-color: #4CAF50;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 10px;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 20px;
+      text-align: center;
+  }
+
+  .btn:hover {
+      background-color: #45a049;
+  }
+
+  /* Table styles */
+  table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+  }
+
+  th, td {
+      border: 1px solid #22e13e;
+      padding: 12px;
+      text-align: left;
+  }
+
+  th {
+      background-color: #4CAF50;
+      color: white;
+  }
+
+  tr:nth-child(even) {
+      background-color: #f2f2f2;
+  }
+
+  /* Image styles */
+  .image {
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 5px;
+  }
+
+  /* Action link styles */
+  .action-link {
+      text-decoration: none;
+      color: #007bff;
+      font-weight: bold;
+  }
+
+  .action-link:hover {
+      color: #0056b3;
+      text-decoration: underline;
+  }
+
+  /* Responsive styles */
+  @media screen and (max-width: 600px) {
+      .btn {
+          padding: 8px 16px;
+      }
+
+      th, td {
+          padding: 8px;
+      }
+
+      .image {
+          width: 60px;
+          height: 60px;
+      }
+  }
+</style>
+
+<h2>Poultry Inventory</h2>
+
+<table>
+  <thead>
+    <tr>
+        <th>Breed</th>
+        <th>Quantity</th>
+        <th>Cracked Eggs</th>
+        <th>White Eggs</th>
+        <th>Brown Eggs</th>
+       
+        <th>Feed</th>
+        <th>Image</th>
+        <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for bird in poultry %}
+    <tr>
+        <td>{{ bird.breed }}</td>
+        <td>{{ bird.quantity }}</td>
+        <td>{{ bird.cracked_eggs }}</td>
+        <td>{{ bird.white_eggs }}</td>
+        <td>{{ bird.brown_eggs }}</td>
+        <td>{{ bird.feed }}</td>
+      
+      
+        <td>
+          {% if bird.image %}
+          <img src="{{ bird.image.url }}" alt="{{ bird.breed }}" class="image">
+          {% else %}
+          No image available
+          {% endif %}
+        </td>
+        <td>
+          <a href="{% url 'poultry_detail' bird.pk %}" class="action-link">View</a>
+          <a href="{% url 'poultry_update' bird.pk %}" class="action-link">Edit</a>  
+          <a href="{% url 'poultry_delete' bird.pk %}" class="action-link" onclick="return confirm('Are you sure you want to delete this item?');">Delete</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="8">No poultry records available.</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<a href="{% url 'poultry_create' %}" class="btn">Add New Poultry</a>
+
+{% endblock %}

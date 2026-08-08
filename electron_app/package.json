@@ -1,0 +1,14 @@
+{
+  "name": "poultry_project",
+  "version": "1.0.0",
+  "main": "main.js",  
+  "scripts": {
+    "start": "electron .",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "package": "electron-packager . poultry_project --platform=win32 --arch=x64"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": ""
+}

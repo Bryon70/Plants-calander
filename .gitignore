@@ -1,0 +1,70 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+
+# Django
+*.sqlite3
+db.sqlite3
+*.log
+
+# Environments
+.env
+.env.*
+venv/
+venv*/
+.venv/
+env/
+ENV/
+.ENV/
+
+# IDEs and editors
+.vscode/
+.vs/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Node
+node_modules/
+npm-cache/
+
+# Electron and build artifacts
+electron/Cache/
+
+# pip cache
+pip/
+
+# Coverage / test
+.pytest_cache/
+.coverage
+coverage.xml
+
+# Misc
+*.cache
+*.log
+*.tmp
+*.temp
+
+# Compiled files
+*.class
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Archives
+*.zip
+*.tar.gz
+*.rar
+*.7z
+node_modules/
